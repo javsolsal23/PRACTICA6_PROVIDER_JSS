@@ -24,7 +24,7 @@ class _InfoPaisScreenState extends State<InfoPaisScreen> {
     
     final paginas = [
       InfoPaisGeneral(),
-      InfoPaisDetalle(nombrePais: widget.nombrePais),
+      InfoPaisDetalle(),
     ];
 
     return Scaffold(
