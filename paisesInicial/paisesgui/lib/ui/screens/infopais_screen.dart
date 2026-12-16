@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:paisesgui/providers/paises_providers.dart';
 import 'package:paisesgui/ui/screens/infopais_general.dart';
 import 'package:paisesgui/ui/screens/infopais_detalle.dart';
+import 'package:provider/provider.dart';
 
 class InfoPaisScreen extends StatefulWidget {
   const InfoPaisScreen({super.key, required this.nombrePais});
@@ -17,9 +19,11 @@ class _InfoPaisScreenState extends State<InfoPaisScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var providerPaises = Provider.of<PaisesProvider>(context);
+    providerPaises.nombrePaisActual = widget.nombrePais;
     
     final paginas = [
-      InfoPaisGeneral(nombrePais: widget.nombrePais),
+      InfoPaisGeneral(),
       InfoPaisDetalle(nombrePais: widget.nombrePais),
     ];
 

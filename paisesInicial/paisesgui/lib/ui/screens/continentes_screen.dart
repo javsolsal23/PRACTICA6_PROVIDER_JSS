@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:paisesgui/data/repositories/paises_repository.dart';
 import 'package:paisesgui/domain/entities/continente.dart';
 import 'package:paisesgui/providers/paises_providers.dart';
 import 'package:paisesgui/ui/screens/paises_screen.dart';
-import 'package:paisesgui/config/config.dart';
 import 'package:provider/provider.dart';
 
 /* Pantalla ContinentesScreen: muestra cinco CircleAvatar con los distintos continentes */
@@ -11,8 +9,6 @@ import 'package:provider/provider.dart';
 class ContinentesScreen extends StatelessWidget {
   ContinentesScreen({super.key});
 
-  // Referencia al repositorio, de donde obtendremos la lista de continentes
-  final PaisesRepository _repository = PaisesRepository(Config.urlApi);
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +21,7 @@ class ContinentesScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: _creaListaContinentes(providerPaises.listaContinentes!),
+                  children: _creaListaContinentes(providerPaises.listaContinentes),
             )
           )
         ),
@@ -33,10 +29,15 @@ class ContinentesScreen extends StatelessWidget {
   }
 }
 
-List<Widget> _creaListaContinentes(List<Continente> listaContinentes) {
+List<Widget> _creaListaContinentes(List<Continente>? listaContinentes) {
   // Devolveremos una lista de widgets
-  List<Widget> listaWidgets = [];
-  listaWidgets.add(
+  if (listaContinentes == null) {
+
+    return [CircularProgressIndicator()];
+  }
+  else {
+    List<Widget> listaWidgets = [];
+    listaWidgets.add(
     SizedBox(height: 40),
   );
   // Recorremos la lista de continentes
@@ -53,6 +54,7 @@ List<Widget> _creaListaContinentes(List<Continente> listaContinentes) {
     ); // Añadimos un espacio después del widget con el continente
   }
   return listaWidgets;
+  }
 }
 
 class ContinenteRoundButton extends StatelessWidget {
